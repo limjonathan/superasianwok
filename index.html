@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Super Asian Wok - Immersive, Ultra-Luxury Takeaway Dining. Experience authentic wok hei flavor elevated to high art.">
+    <title>Super Asian Wok | Ultra-Luxury Takeaway & Culinary Theatre</title>
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <!-- Premium Loader for Cinematic Entrance -->
+    <div class="loader-overlay" id="loader">
+        <div class="loader-content">
+            <span class="loader-word">SUPER</span>
+            <span class="loader-word">ASIAN</span>
+            <span class="loader-word">WOK</span>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header id="header" class="site-header">
+        <div class="header-container">
+            <a href="#" class="logo-link" id="logo-link">
+                <img src="assets/logo.png" alt="Super Asian Wok Logo" class="header-logo" id="header-logo">
+            </a>
+            <nav class="nav-menu" aria-label="Primary Navigation">
+                <a href="#menu" class="nav-link" id="nav-link-menu">The Menu</a>
+                <a href="#philosophy" class="nav-link" id="nav-link-philosophy">Philosophy</a>
+                <a href="#location" class="nav-link" id="nav-link-location">Reserve & Order</a>
+            </nav>
+            <button class="cart-trigger" id="cart-trigger" aria-label="Open Order Cart">
+                <span class="cart-label">ORDER</span>
+                <span class="cart-badge-container">
+                    <span class="cart-count" id="cart-count">0</span>
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Cinematic Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-bg-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-tagline">AN ANCESTRAL KINETIC ART</div>
+                <h1 class="hero-title">WOK HEI<br><span class="highlight">ELEVATED</span></h1>
+                <p class="hero-subtitle">Premium takeaway crafted for the modern epicurean. Blending ancestral high-fire techniques with absolute culinary luxury.</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="cta-button primary-cta" id="cta-hero">Explore the Menu</a>
+                    <a href="#philosophy" class="cta-button secondary-cta">Our Story</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span class="scroll-dot"></span>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="menu-section" id="menu">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-subtitle">THE REPERTOIRE</span>
+                    <h2 class="section-title">CULINARY CREATIONS</h2>
+                    <div class="category-filters" id="category-filters" role="tablist">
+                        <button class="filter-btn active" role="tab" aria-selected="true" data-category="all">All</button>
+                        <button class="filter-btn" role="tab" aria-selected="false" data-category="appetizers">Appetizers, Soups &amp; Salads</button>
+                        <button class="filter-btn" role="tab" aria-selected="false" data-category="rice-noodles">Rice &amp; Noodles</button>
+                        <button class="filter-btn" role="tab" aria-selected="false" data-category="entrees">Entrees</button>
+                        <button class="filter-btn" role="tab" aria-selected="false" data-category="desserts">Desserts</button>
+                        <button class="filter-btn" role="tab" aria-selected="false" data-category="drinks">Drinks</button>
+                        <button class="filter-btn" role="tab" aria-selected="false" data-category="signatures">Signatures</button>
+                    </div>
+                </div>
+
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Dynamic Menu Items Injected via app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy Section -->
+        <section class="philosophy-section" id="philosophy">
+            <div class="philosophy-container">
+                <div class="philosophy-image-container">
+                    <img src="assets/dragon_breath_lobster.jpg" alt="High Fire Cooking" class="philosophy-image">
+                    <div class="gradient-overlay"></div>
+                </div>
+                <div class="philosophy-content">
+                    <span class="section-subtitle">OUR OBSESSION</span>
+                    <h2 class="philosophy-title">The Breath of the Wok</h2>
+                    <p class="philosophy-text">
+                        True wok hei requires a mastery of thermal dynamics. Under 1,200 degrees of direct dragon-fire flame, oils are atomized, ingredients caramelize in milliseconds, and the smoky essence of seasoned iron is permanently fused into each dish.
+                    </p>
+                    <p class="philosophy-text">
+                        We source A5 Wagyu from Miyazaki, fresh cold-water Maine lobster, and wild truffles from Yunnan, cooking each order individually to order. This is not takeaway. This is culinary theatre designed for private indulgence.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-out Premium Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="cart-header">
+            <h3 id="cart-title">YOUR SELECTION</h3>
+            <button class="close-cart" id="close-cart" aria-label="Close Cart">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <p class="empty-cart-msg">Your selection is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Subtotal</span>
+                <span class="total-price" id="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn" disabled>
+                <span>PROCEED TO CHECKOUT</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <footer class="site-footer" id="location">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>SUPER ASIAN WOK</h3>
+                <p class="footer-tagline">Immersive Takeaway & Wok Hei Theatre</p>
+                <p class="address">88 Obsidian Pavilion Plaza, Sector 9</p>
+            </div>
+            <div class="footer-hours">
+                <h4>HOURS</h4>
+                <p>Tuesday — Sunday</p>
+                <p class="gold">5:00 PM — 11:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Super Asian Wok. Designed for culinary perfectionists.</p>
+        </div>
+    </footer>
+</body>
+</html>
