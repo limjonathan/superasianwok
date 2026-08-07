@@ -962,13 +962,6 @@ body {
         grid-template-columns: 1fr;
         gap: 2.5rem;
     }
-    .philosophy-image-container {
-        max-height: 350px;
-    }
-    .philosophy-image {
-        height: 100%;
-        object-fit: cover;
-    }
     .philosophy-title {
         font-size: 2rem;
     }
@@ -1132,10 +1125,6 @@ body {
 
     .philosophy-section {
         padding: 4rem 1rem;
-    }
-
-    .philosophy-image-container {
-        max-height: 250px;
     }
 
     .philosophy-content {
