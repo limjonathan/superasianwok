@@ -443,5 +443,5 @@ document.addEventListener("DOMContentLoaded", () => {
         link.addEventListener("click", () => toggleMobileMenu(false));
     });
 
-    renderMenu(MENU_DATA);
+    filterAndRender("signatures");
 });
