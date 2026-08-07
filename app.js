@@ -418,5 +418,30 @@ document.addEventListener("DOMContentLoaded", () => {
         toggleCart(false);
     });
 
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("nav-menu");
+    const navLinks = navMenu.querySelectorAll(".nav-link");
+
+    function toggleMobileMenu(forceState) {
+        const isOpen = forceState !== undefined ? forceState : !navMenu.classList.contains("open");
+        if (isOpen) {
+            navMenu.classList.add("open");
+            hamburger.classList.add("active");
+            hamburger.setAttribute("aria-expanded", "true");
+            document.body.style.overflow = "hidden";
+        } else {
+            navMenu.classList.remove("open");
+            hamburger.classList.remove("active");
+            hamburger.setAttribute("aria-expanded", "false");
+            document.body.style.overflow = "";
+        }
+    }
+
+    hamburger.addEventListener("click", () => toggleMobileMenu());
+
+    navLinks.forEach(link => {
+        link.addEventListener("click", () => toggleMobileMenu(false));
+    });
+
     renderMenu(MENU_DATA);
 });
