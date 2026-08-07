@@ -12,7 +12,7 @@ def test_takeaway_site():
         print(f"Navigating to: {url}")
         
         page.goto(url)
-        page.wait_for_load_state("networkidle")
+        page.wait_for_load_state("load")
         
         # 1. Assert title
         assert "Super Asian Wok" in page.title(), f"Title mismatch: {page.title()}"
