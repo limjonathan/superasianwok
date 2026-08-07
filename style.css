@@ -1073,6 +1073,7 @@ body {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
+        justify-content: flex-start;
         gap: 0.5rem;
         padding: 0 0.75rem 0.75rem 0.75rem;
         mask-image: linear-gradient(to right, transparent 0%, black 1%, black 98%, transparent 100%);
