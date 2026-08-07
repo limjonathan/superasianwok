@@ -157,7 +157,7 @@ body {
 }
 
 .header-logo {
-    height: 80px;
+    height: 96px;
     width: auto;
     object-fit: contain;
     transition: transform 0.3s ease;
@@ -1006,7 +1006,7 @@ body {
     }
 
     .header-logo {
-        height: 60px;
+        height: 72px;
     }
 
     .nav-link {
