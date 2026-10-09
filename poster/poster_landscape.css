@@ -1,0 +1,618 @@
+/* ==========================================================================
+   SUPER ASIAN WOK - Large Storefront Window Poster (Landscape 60.25" x 44.25")
+   Commercial Large-Format Print Specification
+   ========================================================================== */
+
+:root {
+    --bg-dark: #080c0f;
+    --bg-surface: #10161b;
+    --bg-card: #141c23;
+    --bg-card-border: rgba(251, 191, 36, 0.4);
+
+    --gold-primary: #fbbf24;
+    --gold-light: #fef08a;
+    --gold-dark: #b45309;
+    --gold-metallic: linear-gradient(135deg, #fff3c4 0%, #fbbf24 45%, #d97706 80%, #92400e 100%);
+    --gold-glow: rgba(251, 191, 36, 0.4);
+
+    --fire-crimson: #dc2626;
+    --fire-glow: rgba(220, 38, 38, 0.45);
+
+    --emerald-dark: #064e3b;
+    --emerald-accent: #10b981;
+
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --text-muted: #9ca3af;
+
+    --font-heading: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Cinzel', serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    background-color: #030608;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+}
+
+/* Master Poster Canvas (6025px by 4425px = 60.25" x 44.25") */
+.poster-container {
+    position: relative;
+    width: 6025px;
+    height: 4425px;
+    margin: 0 auto;
+    background: radial-gradient(circle at 50% 30%, #162029 0%, #0c1216 55%, #05080a 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 80px 100px;
+}
+
+/* Ambient Radial Glows */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(160px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.glow-top-left {
+    top: -200px;
+    left: -200px;
+    width: 1600px;
+    height: 1600px;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.25) 0%, transparent 70%);
+}
+
+.glow-top-right {
+    top: -150px;
+    right: -150px;
+    width: 1700px;
+    height: 1700px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, transparent 70%);
+}
+
+.glow-center-left {
+    top: 1800px;
+    left: 200px;
+    width: 1500px;
+    height: 1500px;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.15) 0%, transparent 75%);
+}
+
+.glow-center-right {
+    top: 1800px;
+    right: 200px;
+    width: 1500px;
+    height: 1500px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, transparent 75%);
+}
+
+.glow-bottom {
+    bottom: -200px;
+    left: 1500px;
+    width: 3000px;
+    height: 900px;
+    background: radial-gradient(ellipse, rgba(16, 185, 129, 0.18) 0%, transparent 75%);
+}
+
+/* Outer Double Gold Frame */
+.poster-border-frame {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border: 6px solid rgba(251, 191, 36, 0.6);
+    outline: 3px solid rgba(251, 191, 36, 0.25);
+    outline-offset: 20px;
+    display: flex;
+    flex-direction: column;
+    padding: 70px 80px;
+    background: rgba(11, 16, 20, 0.76);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.85), 0 0 100px rgba(0, 0, 0, 0.95);
+}
+
+/* Corner Ornaments */
+.corner-ornament {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-color: #fbbf24;
+    border-style: solid;
+    pointer-events: none;
+}
+.corner-tl { top: -10px; left: -10px; border-width: 8px 0 0 8px; }
+.corner-tr { top: -10px; right: -10px; border-width: 8px 8px 0 0; }
+.corner-bl { bottom: -10px; left: -10px; border-width: 0 0 8px 8px; }
+.corner-br { bottom: -10px; right: -10px; border-width: 0 8px 8px 0; }
+
+/* Header Bar */
+.poster-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.25);
+}
+
+.header-brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.brand-logo {
+    height: 160px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 35px rgba(251, 191, 36, 0.5));
+}
+
+.brand-text-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-size: 110px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    background: var(--gold-metallic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    text-shadow: 0 4px 30px rgba(251, 191, 36, 0.35);
+    line-height: 1.05;
+}
+
+.brand-subtitle {
+    font-family: var(--font-body);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.36em;
+    color: #e5e7eb;
+    text-transform: uppercase;
+    margin-top: 8px;
+}
+
+.header-location-pill {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: rgba(21, 29, 36, 0.85);
+    border: 2px solid rgba(251, 191, 36, 0.45);
+    border-radius: 50px;
+    padding: 20px 45px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.loc-pin-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(251, 191, 36, 0.15);
+    border: 2px solid #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fbbf24;
+    flex-shrink: 0;
+}
+
+.loc-pin-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.loc-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.loc-title {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    color: #fbbf24;
+    text-transform: uppercase;
+}
+
+.loc-address {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+}
+
+/* Announcement Banner */
+.announcement-banner {
+    position: relative;
+    margin-bottom: 35px;
+    text-align: center;
+    padding: 30px 60px;
+    background: linear-gradient(135deg, rgba(153, 27, 27, 0.92) 0%, rgba(185, 28, 28, 0.98) 50%, rgba(127, 29, 29, 0.92) 100%);
+    border-top: 5px solid #fbbf24;
+    border-bottom: 5px solid #fbbf24;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 60px rgba(220, 38, 38, 0.5);
+}
+
+.banner-subtext {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.32em;
+    color: #fef08a;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.banner-headline {
+    font-family: var(--font-heading);
+    font-size: 145px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 1.05;
+    white-space: nowrap;
+    text-shadow: 0 8px 0 #7f1d1d, 0 16px 35px rgba(0, 0, 0, 0.9), 0 0 50px rgba(254, 240, 138, 0.7);
+}
+
+.banner-tagline {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.36em;
+    color: #fef9c3;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+/* Sensory Culinary Ribbon */
+.culinary-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px 50px;
+    background: rgba(16, 22, 27, 0.92);
+    border: 2px solid rgba(251, 191, 36, 0.4);
+    border-radius: 60px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    margin-bottom: 35px;
+}
+
+.strip-pill {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.pill-icon {
+    font-size: 28px;
+}
+
+.pill-text {
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: #fbbf24;
+    text-transform: uppercase;
+}
+
+.strip-separator {
+    color: rgba(251, 191, 36, 0.5);
+    font-size: 26px;
+}
+
+/* Food Showcase Grid */
+.food-showcase {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+.food-card {
+    background: var(--bg-card);
+    border: 2px solid var(--bg-card-border);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+.card-img-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.food-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(1.02) contrast(1.06);
+}
+
+.food-badge {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.gold-badge {
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #0b1014;
+}
+
+.red-badge {
+    background: linear-gradient(135deg, #ef4444, #991b1b);
+    color: #ffffff;
+}
+
+.amber-badge {
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    color: #ffffff;
+}
+
+.teal-badge {
+    background: linear-gradient(135deg, #059669, #065f46);
+    color: #ffffff;
+}
+
+.card-meta {
+    padding: 24px 30px 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(180deg, #172129 0%, #10161b 100%);
+    border-top: 1px solid rgba(251, 191, 36, 0.25);
+    flex-grow: 1;
+}
+
+.title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+.dish-title {
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #fbbf24;
+    text-transform: uppercase;
+    line-height: 1.15;
+}
+
+.origin-tag {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #fef08a;
+    background: rgba(251, 191, 36, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.dish-desc {
+    font-family: var(--font-body);
+    font-size: 21px;
+    line-height: 1.36;
+    color: #d1d5db;
+    font-weight: 500;
+}
+
+/* Row 1: 4 Cards (Pad Thai, Roti Canai, Beef Chow Fun, Sizzling Triple Delight) */
+.showcase-row-four {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    height: 1550px;
+}
+
+.showcase-row-four .card-img-wrapper {
+    height: 1220px;
+}
+
+.showcase-row-four .dish-title {
+    font-size: 38px;
+}
+
+.showcase-row-four .dish-desc {
+    font-size: 24px;
+}
+
+/* Row 2: 3 Cards (Cheesesteak Spring Roll, Thai Iced Tea, Crispy Roti Banana) */
+.showcase-row-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 45px;
+    height: 1450px;
+}
+
+.showcase-row-three .card-img-wrapper {
+    height: 1120px;
+}
+
+.showcase-row-three .dish-title {
+    font-size: 42px;
+}
+
+.showcase-row-three .dish-desc {
+    font-size: 26px;
+}
+
+/* Storefront Footer Bar */
+.poster-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #121a21 0%, #0d1217 100%);
+    border: 3px solid rgba(251, 191, 36, 0.5);
+    border-radius: 22px;
+    padding: 30px 60px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+}
+
+.vip-invite-badge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(22, 101, 52, 0.85);
+    border: 2px solid #10b981;
+    border-radius: 40px;
+    padding: 16px 32px;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.vip-invite-badge svg {
+    width: 28px;
+    height: 28px;
+    color: #fef08a;
+}
+
+.footer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-loc-tag {
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    color: #fbbf24;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.footer-loc-val {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.qr-box {
+    width: 90px;
+    height: 90px;
+    background: #0b1014;
+    padding: 6px;
+    border: 2px solid #fbbf24;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+}
+
+.qr-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.web-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.web-label {
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: #fbbf24;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.web-domain {
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.04em;
+}
+
+/* Print Specification for 60.25" x 44.25" (1:1 Output) */
+@page {
+    size: 60.25in 44.25in;
+    margin: 0;
+}
+
+@media print {
+    html, body {
+        width: 60.25in;
+        height: 44.25in;
+        background: #080c0f !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .poster-container {
+        width: 60.25in;
+        height: 44.25in;
+        padding: 0.8in 1.0in;
+    }
+}
