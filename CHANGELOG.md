@@ -1,5 +1,41 @@
 # CHANGELOG.md — Super Asian Wok
 
+## [2026-10-09] - Outdoor Storefront Sign & 14"x11" Wall Backlit Lightbox Signs
+### Added
+- **Outdoor Storefront Sign** (`sign/`):
+  - Faithfully recreated commercial sign layout matching the AI reference concept: canary yellow background, 3D red "SUPER", bold green "ASIAN WOK", red "TAKEOUT & DELIVERY", and red "TEL: 215-455-6375".
+  - Rendered master print assets in `sign/dist/`:
+    - `superasianwok_outdoor_sign_4000x3000.png` (4000 × 3000 px, 371 KB).
+    - `superasianwok_outdoor_sign.pdf` (48" × 36" commercial vector print PDF, 34 KB).
+    - `outdoor_sign_preview.jpg` (1200 × 900 px).
+- **14" × 11" Wall Backlit Lightbox Signs** (`sign/backlit/`):
+  - Designed luxury duratrans backlit template with illuminated gold border plaques, brand pill header, red signature badges, and full-bleed culinary photography.
+  - Generated photorealistic luxury culinary photography for missing menu items:
+    - `assets/beef_broccoli.jpg` (Beef with Broccoli)
+    - `assets/volcano_spare_ribs.jpg` (Volcano Spare Ribs)
+    - `assets/crispy_mayonnaise_shrimp.jpg` (Crispy Mayonnaise Shrimp)
+  - Rendered 19 complete 14" × 11" wall backlit signs at 300 DPI (4200 × 3300 px PNGs and 1008 × 792 pt PDFs) in `sign/dist/backlit/`:
+    1. Roti Canai (`roti_canai_14x11.png`, `roti_canai_14x11.pdf`)
+    2. Salt & Pepper Wings (`salt_pepper_wings_14x11.png`, `salt_pepper_wings_14x11.pdf`)
+    3. Cheesesteak Spring Rolls (`cheesesteak_spring_rolls_14x11.png`, `cheesesteak_spring_rolls_14x11.pdf`)
+    4. Thai Beef Salad (`beef_salad_14x11.png`, `beef_salad_14x11.pdf`)
+    5. Char Kway Teow (`char_kway_teow_14x11.png`, `char_kway_teow_14x11.pdf`)
+    6. Classic Lo Mein (`lo_mein_14x11.png`, `lo_mein_14x11.pdf`)
+    7. Beef with Broccoli (`beef_broccoli_14x11.png`, `beef_broccoli_14x11.pdf`)
+    8. Pepper Steak (`pepper_steak_14x11.png`, `pepper_steak_14x11.pdf`)
+    9. Volcano Spare Ribs (`volcano_spare_ribs_14x11.png`, `volcano_spare_ribs_14x11.pdf`)
+    10. Egg Foo Young (`egg_foo_young_14x11.png`, `egg_foo_young_14x11.pdf`)
+    11. Shrimp Fried Rice (`shrimp_fried_rice_14x11.png`, `shrimp_fried_rice_14x11.pdf`)
+    12. Crispy Mayonnaise Shrimp (`crispy_mayo_shrimp_14x11.png`, `crispy_mayo_shrimp_14x11.pdf`)
+    13. Hot & Sour Soup (`hot_sour_soup_14x11.png`, `hot_sour_soup_14x11.pdf`)
+    14. Beef Chow Fun (`beef_chow_fun_14x11.png`, `beef_chow_fun_14x11.pdf`)
+    15. Signature Mee Siam (`mee_siam_14x11.png`, `mee_siam_14x11.pdf`)
+    16. Sizzling Triple Delight (`sizzling_triple_delight_14x11.png`, `sizzling_triple_delight_14x11.pdf`)
+    17. Panang Curry (`panang_curry_14x11.png`, `panang_curry_14x11.pdf`)
+    18. Tofu Garlic Sauce (`tofu_garlic_sauce_14x11.png`, `tofu_garlic_sauce_14x11.pdf`)
+    19. Black Bean Garlic Sauce (`black_bean_garlic_14x11.png`, `black_bean_garlic_14x11.pdf`)
+  - Created unified 19-page master print booklet: `superasianwok_all_19_backlit_signs_14x11.pdf` (27 MB).
+
 ## [2026-10-09] - Update Site Menu Photography
 ### Changed
 - Updated canonical culinary photography in `assets/` so the website menu displays the new garnish-free presentations:

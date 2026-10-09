@@ -1,0 +1,228 @@
+/* ==========================================================================
+   SUPER ASIAN WOK - Wall Backlit Lightbox Sign (14" x 11")
+   Commercial Print Specification for Backlit Film / Duratrans
+   Resolution: 4200px x 3300px (300 DPI at 14in x 11in)
+   Base Layout: 1344px x 1056px (96 DPI CSS, scaled 3.125x for 300 DPI raster)
+   ========================================================================== */
+
+:root {
+    --bg-dark: #080c0f;
+    --gold-primary: #fbbf24;
+    --gold-light: #fef08a;
+    --gold-dark: #b45309;
+    --gold-metallic: linear-gradient(135deg, #fff3c4 0%, #fbbf24 45%, #d97706 80%, #92400e 100%);
+    --font-heading: 'Syne', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 1344px;
+    height: 1056px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #030507;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+.backlit-card {
+    position: relative;
+    width: 1344px;
+    height: 1056px;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 36px 44px;
+    background-color: #080c0f;
+}
+
+/* Full-Bleed Food Photography */
+.food-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.food-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-vignette-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.35) 65%, rgba(0, 0, 0, 0.85) 100%);
+    pointer-events: none;
+}
+
+/* Top Header Overlay */
+.card-top-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.brand-badge {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(8, 12, 16, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 10px 22px 10px 14px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(251, 191, 36, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(251, 191, 36, 0.2);
+}
+
+.brand-logo-small {
+    height: 44px;
+    width: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    background: var(--gold-metallic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+}
+
+.brand-sub {
+    font-family: var(--font-body);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #e5e7eb;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.dish-badge-pill {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.95) 0%, rgba(185, 28, 28, 0.95) 100%);
+    border: 1.5px solid rgba(254, 202, 202, 0.5);
+    border-radius: 9999px;
+    padding: 10px 24px;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55), 0 0 16px rgba(239, 68, 68, 0.35);
+}
+
+.dish-badge-text {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+/* Bottom Illuminated Title Plaque */
+.card-bottom-plaque {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    background: linear-gradient(0deg, rgba(4, 7, 10, 0.98) 0%, rgba(8, 12, 16, 0.90) 65%, rgba(8, 12, 16, 0) 100%);
+    padding: 70px 10px 10px 10px;
+    margin: 0 -10px -10px -10px;
+}
+
+.plaque-inner {
+    background: rgba(12, 18, 24, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 2px solid rgba(251, 191, 36, 0.55);
+    border-radius: 20px;
+    padding: 24px 36px 26px 36px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(251, 191, 36, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+}
+
+.gold-accent-line {
+    width: 60px;
+    height: 3.5px;
+    background: var(--gold-metallic);
+    border-radius: 2px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+}
+
+.title-wrap {
+    margin-bottom: 8px;
+}
+
+.dish-name {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 50%, #fef08a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.05;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+}
+
+.dish-tagline {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #fbbf24;
+    text-transform: uppercase;
+    line-height: 1.35;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Commercial Print Specification for 14" x 11" */
+@page {
+    size: 14in 11in;
+    margin: 0;
+}
+
+@media print {
+    html, body {
+        width: 14in;
+        height: 11in;
+        background-color: #080c0f !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .backlit-card {
+        width: 14in;
+        height: 11in;
+        padding: 36px 44px;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+    }
+}
