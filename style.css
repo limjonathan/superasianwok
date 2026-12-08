@@ -223,6 +223,7 @@ body {
     position: relative;
     overflow: hidden;
     transition: border-color 0.3s ease;
+    text-decoration: none;
 }
 
 .cart-trigger::before {
@@ -242,6 +243,29 @@ body {
 
 .cart-trigger:hover::before {
     left: 100%;
+}
+
+.order-link-unavailable {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.menu-order-note {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: -1.5rem auto 1.5rem;
+}
+
+.footer-order-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--accent-gold);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.footer-order-link:hover {
+    color: var(--text-primary);
 }
 
 .cart-badge-container {

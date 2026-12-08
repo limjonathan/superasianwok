@@ -3,6 +3,8 @@
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Replace this value with the restaurant's MenuSifu ordering URL at handoff.
+    const MENUSIFU_ORDER_URL = "";
     const loader = document.getElementById("loader");
     window.addEventListener("load", () => {
         setTimeout(() => {
@@ -130,19 +132,12 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: "iced-tea-lemonade", name: "Iced Tea Lemonade", price: 4.75, largePrice: null, category: "drinks", image: "assets/iced_tea_lemonade.jpg", menuNumber: 8 }
     ];
 
-    let cart = [];
     let filterGen = 0;
 
     const menuGrid = document.getElementById("menu-grid");
     const categoryFilters = document.getElementById("category-filters");
-    const cartTrigger = document.getElementById("cart-trigger");
-    const cartCount = document.getElementById("cart-count");
-    const cartOverlay = document.getElementById("cart-overlay");
-    const cartDrawer = document.getElementById("cart-drawer");
-    const closeCart = document.getElementById("close-cart");
-    const cartItemsContainer = document.getElementById("cart-items-container");
-    const cartTotal = document.getElementById("cart-total");
-    const checkoutBtn = document.getElementById("checkout-btn");
+    const orderLinks = document.querySelectorAll(".order-link");
+    const menuOrderNote = document.getElementById("menu-order-note");
 
     const CATEGORY_GRADIENTS = {
         "appetizers": "placeholder--appetizers",
@@ -214,9 +209,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${priceHTML}
                     </div>
                     ${item.description ? `<p class="card-description">${item.description}</p>` : ''}
-                    <button class="add-to-cart-btn" data-id="${item.id}">
-                        ${item.price === null ? 'Inquire' : 'Add to Selection'}
-                    </button>
                 </div>
             `;
 
@@ -231,28 +223,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        const addBtns = menuGrid.querySelectorAll(".add-to-cart-btn");
-        addBtns.forEach(btn => {
-            btn.addEventListener("click", (e) => {
-                const itemId = e.target.getAttribute("data-id");
-                const item = MENU_DATA.find(i => i.id === itemId);
-                if (item && item.price === null) return;
-                addToCart(itemId);
-
-                const originalText = e.target.innerText;
-                e.target.innerText = "Added to selection";
-                e.target.style.backgroundColor = "var(--accent-gold)";
-                e.target.style.color = "var(--bg-dark)";
-                e.target.style.borderColor = "var(--accent-gold)";
-
-                setTimeout(() => {
-                    e.target.innerText = originalText;
-                    e.target.style.backgroundColor = "";
-                    e.target.style.color = "";
-                    e.target.style.borderColor = "";
-                }, 1200);
-            });
-        });
     }
 
     categoryFilters.addEventListener("click", (e) => {
@@ -325,98 +295,26 @@ document.addEventListener("DOMContentLoaded", () => {
         renderMenu(filtered);
     }
 
-    function toggleCart(isOpen) {
-        if (isOpen) {
-            cartOverlay.classList.add("active");
-            cartDrawer.classList.add("active");
-            cartDrawer.setAttribute("aria-hidden", "false");
-            document.body.style.overflow = "hidden";
-        } else {
-            cartOverlay.classList.remove("active");
-            cartDrawer.classList.remove("active");
-            cartDrawer.setAttribute("aria-hidden", "true");
-            document.body.style.overflow = "";
-        }
-    }
-
-    cartTrigger.addEventListener("click", () => toggleCart(true));
-    closeCart.addEventListener("click", () => toggleCart(false));
-    cartOverlay.addEventListener("click", () => toggleCart(false));
-
-    function addToCart(id) {
-        const existingItem = cart.find(item => item.id === id);
-        if (existingItem) {
-            existingItem.quantity += 1;
-        } else {
-            const menuItem = MENU_DATA.find(item => item.id === id);
-            if (!menuItem || menuItem.price === null) return;
-            cart.push({ ...menuItem, quantity: 1 });
-        }
-        updateCart();
-    }
-
-    function updateQuantity(id, change) {
-        const itemIndex = cart.findIndex(item => item.id === id);
-        if (itemIndex > -1) {
-            cart[itemIndex].quantity += change;
-            if (cart[itemIndex].quantity <= 0) {
-                cart.splice(itemIndex, 1);
+    function configureOrderLinks() {
+        orderLinks.forEach((link) => {
+            if (MENUSIFU_ORDER_URL) {
+                link.href = MENUSIFU_ORDER_URL;
+                link.target = "_blank";
+                link.rel = "noopener";
+                link.classList.remove("order-link-unavailable");
+                link.removeAttribute("aria-disabled");
+            } else {
+                link.href = "#location";
+                link.classList.add("order-link-unavailable");
+                link.setAttribute("aria-disabled", "true");
+                link.addEventListener("click", (event) => event.preventDefault());
             }
+        });
+
+        if (MENUSIFU_ORDER_URL) {
+            menuOrderNote.textContent = "Order securely through MenuSifu.";
         }
-        updateCart();
     }
-
-    function updateCart() {
-        const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-        cartCount.innerText = totalCount;
-
-        cartCount.style.transform = "scale(1.3)";
-        setTimeout(() => {
-            cartCount.style.transform = "scale(1)";
-        }, 200);
-
-        if (cart.length === 0) {
-            cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your selection is currently empty.</p>';
-            checkoutBtn.disabled = true;
-        } else {
-            cartItemsContainer.innerHTML = "";
-            cart.forEach(item => {
-                const itemEl = document.createElement("div");
-                itemEl.className = "cart-item";
-                itemEl.innerHTML = `
-                    <div class="cart-item-info">
-                        <div class="cart-item-title">${item.name}</div>
-                        <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
-                    </div>
-                    <div class="cart-item-control">
-                        <button class="quantity-btn dec-btn" data-id="${item.id}">-</button>
-                        <span class="quantity-display">${item.quantity}</span>
-                        <button class="quantity-btn inc-btn" data-id="${item.id}">+</button>
-                    </div>
-                `;
-                cartItemsContainer.appendChild(itemEl);
-            });
-
-            cartItemsContainer.querySelectorAll(".dec-btn").forEach(btn => {
-                btn.addEventListener("click", () => updateQuantity(btn.dataset.id, -1));
-            });
-            cartItemsContainer.querySelectorAll(".inc-btn").forEach(btn => {
-                btn.addEventListener("click", () => updateQuantity(btn.dataset.id, 1));
-            });
-
-            checkoutBtn.disabled = false;
-        }
-
-        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        cartTotal.innerText = `$${total.toFixed(2)}`;
-    }
-
-    checkoutBtn.addEventListener("click", () => {
-        alert("Thank you. Our private culinary hosts are preparing your gourmet wok-hei selection.");
-        cart = [];
-        updateCart();
-        toggleCart(false);
-    });
 
     const hamburger = document.getElementById("hamburger");
     const navMenu = document.getElementById("nav-menu");
@@ -497,5 +395,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    configureOrderLinks();
     filterAndRender("signatures");
 });
